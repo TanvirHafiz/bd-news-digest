@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bangladesh Digest — 2026-08-20</title>
+<meta name="description" content="The day's most-covered Bangladesh news, ranked by breadth of independent coverage. Wire copy excluded.">
+<style>:root {
+  --ink: #1c1a17;
+  --ink-soft: #4a453e;
+  --faint: #8a8377;
+  --paper: #f7f2e7;
+  --paper-raised: #fbf8f0;
+  --rule: #1c1a17;
+  --rule-faint: #d8cfbd;
+  --accent: #7a1f1a;
+  --accent-soft: #a8442e;
+  --serif: Georgia, &#34;Iowan Old Style&#34;, &#34;Palatino Linotype&#34;, Palatino, &#34;Times New Roman&#34;, serif;
+  --sans: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Helvetica, Arial, sans-serif;
+  --measure: 720px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    url(&#34;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;120&#39; height=&#39;120&#39;%3E%3Cfilter id=&#39;n&#39;%3E%3CfeTurbulence type=&#39;fractalNoise&#39; baseFrequency=&#39;0.9&#39; numOctaves=&#39;2&#39; stitchTiles=&#39;stitch&#39;/%3E%3CfeColorMatrix type=&#39;matrix&#39; values=&#39;0 0 0 0 0.11  0 0 0 0 0.10  0 0 0 0 0.09  0 0 0 0.02 0&#39;/%3E%3C/filter%3E%3Crect width=&#39;120&#39; height=&#39;120&#39; filter=&#39;url(%23n)&#39;/%3E%3C/svg%3E&#34;);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.62;
+  animation: paper-in 0.5s ease-out;
+}
+
+@keyframes paper-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+}
+
+a { color: var(--accent); }
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.2rem 1.2rem 0;
+  text-align: center;
+}
+
+.masthead .eyebrow {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 0.7rem;
+}
+
+.masthead h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 7vw, 3.4rem);
+  letter-spacing: -0.01em;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.masthead h1 .digest-mark { color: var(--accent); }
+
+.masthead-rule {
+  max-width: 980px;
+  margin: 1.1rem auto 0;
+  padding: 0 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.masthead-rule .thick { flex: 1; height: 3px; background: var(--rule); }
+.masthead-rule .thin { flex: 1; height: 1px; background: var(--rule); margin-top: 3px; }
+
+.dateline-row {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.55rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+}
+
+.tagline {
+  max-width: var(--measure);
+  margin: 1.1rem auto 0;
+  padding: 0 1.2rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* ---------- Layout ---------- */
+
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.2rem;
+}
+
+.section-title {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin: 2.6rem 0 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.section-title .count {
+  color: var(--faint);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  font-style: italic;
+  font-family: var(--serif);
+}
+
+/* ---------- Lead story (first confirmed item) ---------- */
+
+article.lead-story {
+  padding: 0.3rem 0 1.6rem;
+  border-bottom: 1px solid var(--rule-faint);
+}
+
+article.lead-story .kicker {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+article.lead-story h3 {
+  font-size: clamp(1.55rem, 4.5vw, 2.15rem);
+  line-height: 1.18;
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+}
+
+article.lead-story p.story-body {
+  font-size: 1.12rem;
+}
+
+article.lead-story p.story-body::first-letter {
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.82;
+  padding: 0.02em 0.1em 0 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- Standard story cards ---------- */
+
+article.story {
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--rule-faint);
+}
+
+article.story:last-child { border-bottom: none; }
+
+article.story h3 {
+  font-size: 1.32rem;
+  line-height: 1.3;
+  margin: 0 0 0.45rem;
+  font-weight: 700;
+}
+
+article.story h3 .story-number {
+  color: var(--faint);
+  font-weight: 400;
+  margin-right: 0.35rem;
+}
+
+p.story-meta {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+  color: var(--faint);
+  font-family: var(--sans);
+  letter-spacing: 0.01em;
+}
+
+.exclusive-label {
+  display: inline-block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--accent);
+  padding: 0.18rem 0.5rem;
+  border-radius: 2px;
+  margin-right: 0.5rem;
+}
+
+article.story p.story-body {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+
+p.story-sources {
+  margin: 0;
+  font-size: 0.83rem;
+  font-family: var(--sans);
+}
+
+p.story-sources .label { color: var(--faint); }
+
+p.story-sources a {
+  color: var(--accent-soft);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(122, 31, 26, 0.3);
+}
+
+p.story-sources a:hover { border-bottom-color: var(--accent-soft); }
+
+p.story-sources .sep { color: var(--faint); margin: 0 0.4rem; }
+
+/* ---------- In brief: newspaper column list ---------- */
+
+ul.brief-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  column-count: 2;
+  column-gap: 2.2rem;
+}
+
+@media (max-width: 640px) {
+  ul.brief-list { column-count: 1; }
+}
+
+ul.brief-list li {
+  break-inside: avoid;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule-faint);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+ul.brief-list li::before {
+  content: &#34;\2014\2002&#34;;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+ul.brief-list a {
+  display: block;
+  color: var(--accent-soft);
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  margin-top: 0.15rem;
+  border-bottom: none;
+}
+
+ul.brief-list a:hover { text-decoration: underline; }
+
+/* ---------- Footer ---------- */
+
+footer.site-footer {
+  max-width: var(--measure);
+  margin: 3rem auto 0;
+  padding: 1.4rem 1.2rem 3rem;
+  border-top: 3px solid var(--ink);
+  font-size: 0.78rem;
+  color: var(--faint);
+  font-family: var(--sans);
+  line-height: 1.65;
+}
+
+footer.site-footer a { color: var(--accent-soft); }
+
+footer.site-footer .colophon {
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  body { font-size: 1rem; }
+  .dateline-row { font-size: 0.66rem; }
+  article.story h3 { font-size: 1.18rem; }
+  ul.brief-list { column-gap: 1.4rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <p class="eyebrow">Independent coverage, ranked &middot; wire copy excluded</p>
+  <h1>The <span class="digest-mark">Bangladesh</span> Digest</h1>
+</div>
+<div class="masthead-rule"><span class="thick"></span></div>
+<div class="dateline-row">
+  <span>Thursday, August 20, 2026</span>
+  <span>Edition No. 1 &middot; <a href="2026-08-19.html">Yesterday's edition</a></span>
+</div>
+<p class="tagline">
+  Original staff reporting from Daily Waadaa, Dhaka Tribune, The Business Standard — no wire agency copy. Stories are ranked by how many
+  independently owned newsrooms reported them, not by whether any single report is true. Read the linked originals
+  for full context.
+</p>
+
+<main>
+  
+  <section aria-labelledby="confirmed-heading">
+    <h2 class="section-title" id="confirmed-heading">Confirmed <span class="count">2 stories</span></h2>
+
+    
+      
+      <article class="lead-story">
+        <p class="kicker">Top story &middot; 3 independent newsrooms</p>
+        <h3>Bangladesh holds presidential election after 35 years</h3>
+        <p class="story-meta">20 Aug, 5:55pm
+        </p>
+        <p class="story-body">Bangladesh held its first contested presidential election in 35 years today, with 349 MPs voting to elect the country’s 23rd president. The two candidates were BNP’s Mirza Fakhrul Islam Alamgir and Col (retd) Oli Ahmad. Voting took place from 2pm to 5pm in the Jatiya Sangsad session chamber. The oath-taking ceremony for the newly elected president is scheduled for tomorrow evening at Bangabhaban.</p>
+        <p class="story-sources">
+          <span class="label">Sources:</span>
+          <a href="https://www.tbsnews.net/bangladesh/presidential-election-today-oath-tomorrow-1519901">The Business Standard</a><span class="sep">&middot;</span><a href="https://dailywaadaa.com/bangladesh/2026/08/20/voting-begins-to-elect-23rd-president">Daily Waadaa</a><span class="sep">&middot;</span><a href="https://www.dhakatribune.com/bangladesh/417904/presidential-election-voting-begins">Dhaka Tribune</a>
+        </p>
+      </article>
+      
+    
+      
+      <article class="story confirmed">
+        <h3><span class="story-number">2.</span>Nine killed in Kolkata hotel fire, including Bangladeshi journalist and family</h3>
+        <p class="story-meta">
+          Reported by 3 independent newsrooms &middot; 20 Aug, 6:00am
+        </p>
+        <p class="story-body">A fire at a residential hotel in Kolkata, India, killed nine people, including four members of a Bangladeshi family. The victims were identified as journalist Debashish Dutta, his wife Afsana Shimmin, their two-year-old child Swarnashish Dutta, and Debashish’s father-in-law Md Akram Ali. The family had traveled to India for medical treatment. The fire broke out early Wednesday morning.</p>
+        <p class="story-sources">
+          <span class="label">Sources:</span>
+          <a href="https://www.tbsnews.net/bangladesh/seven-year-old-waits-bodies-parents-little-brother-after-kolkata-hotel-fire-1520486">The Business Standard</a><span class="sep">&middot;</span><a href="https://dailywaadaa.com/bangladesh/2026/08/19/8-bangladeshis-killed-in-kolkata-hotel-fire-indian-media-says-5-identified">Daily Waadaa</a><span class="sep">&middot;</span><a href="https://www.dhakatribune.com/bangladesh/nation/417861/bodies-of-four-kushtia-fire-victims-may-arrive">Dhaka Tribune</a>
+        </p>
+      </article>
+      
+    
+  </section>
+  
+
+  
+  <section aria-labelledby="exclusive-heading">
+    <h2 class="section-title" id="exclusive-heading">Exclusive <span class="count">18 stories</span></h2>
+    
+    <article class="story exclusive">
+      <h3>Dhaka court dismisses petition against 27 people</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Daily Waadaa and Dhaka Tribune</span>
+        staff byline &middot; 387 words &middot; 20 Aug, 4:29pm
+      </p>
+      <p class="story-body">A Dhaka court dismissed a petition seeking to file a case against 27 people, including former interim government chief adviser Muhammad Yunus and former law adviser Asif Nazrul. The incident involved vandalism and arson at Bangabandhu Sheikh Mujibur Rahman’s residence on Dhanmondi 32. The court passed the order around noon on Thursday.</p>
+      <p class="story-sources">
+        <span class="label">Sources:</span>
+        <a href="https://dailywaadaa.com/bangladesh/2026/08/20/dhanmondi-32-vandalism-case-petition-filed-against-yunus-asif-nazrul-25-others">Daily Waadaa</a><span class="sep">&middot;</span><a href="https://www.dhakatribune.com/bangladesh/court/417907/case-sought-against-yunus-asif-nazrul-25-others">Dhaka Tribune</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>India has assured that &#39;whatever needs to be done&#39; will be taken up following the deaths of seven Bangladeshi nationals in a Kolkata hotel fire.</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Dhaka Tribune</span>
+        staff byline &middot; 300 words &middot; 20 Aug, 6:17pm
+      </p>
+      <p class="story-body">*Headline only: the generated summary could not be verified against source text and was withheld. See facts_json in the summaries table for what was extracted.*</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.dhakatribune.com/bangladesh/417926/trivedi-says-india-will-%E2%80%98certainly-do-whatever">Dhaka Tribune</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Bangladesh launches preventive oral cholera vaccination campaign</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Dhaka Tribune</span>
+        staff byline &middot; 549 words &middot; 20 Aug, 6:05pm
+      </p>
+      <p class="story-body">The government will start a preventive oral cholera vaccination campaign on August 22, targeting around 51.75 lakh people in 14 high-risk areas. The campaign aims to shift from outbreak response to preventive measures in advance. Oral cholera vaccination, along with safe water and sanitation, is crucial for public health protection.</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.dhakatribune.com/bangladesh/health/417937/preventive-cholera-vaccination-campaign-begins-aug">Dhaka Tribune</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Clash between students and police injures 30 in Brahmanbaria</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Daily Waadaa and Dhaka Tribune</span>
+        named byline &middot; 267 words &middot; 19 Aug, 10:15pm
+      </p>
+      <p class="story-body">At least 30 people were injured in a clash between students of Darul Arkam Madrasa and police during a cultural program at the Brahmanbaria Police Lines on Tuesday night. The incident occurred around 11:30pm inside the Police Lines in the western Medda area of Brahmanbaria city. Students complained about loud music disrupting their studies ahead of examinations scheduled for Wednesday.</p>
+      <p class="story-sources">
+        <span class="label">Sources:</span>
+        <a href="https://www.dhakatribune.com/bangladesh/nation/417829/30-injured-as-madrasa-students-clash-with-police">Dhaka Tribune</a><span class="sep">&middot;</span><a href="https://dailywaadaa.com/bangladesh/2026/08/19/at-least-30-injured-as-police-madrasa-students-clash-over-cultural-programme-in-brahmanbaria">Daily Waadaa</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Bangladesh&#39;s fuel import bill hits record high in FY2025-26</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Dhaka Tribune</span>
+        named byline &middot; 660 words &middot; 20 Aug, 6:06pm
+      </p>
+      <p class="story-body">Bangladesh’s fuel import bill more than doubled to a record $10.63 billion in the fiscal year 2025-26. The country spent $5.49 billion more on crude oil and petroleum products compared to the previous fiscal year. Refined petroleum products accounted for most of the burden, with imports rising 109.1% from the previous year.</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.dhakatribune.com/business/417910/fuel-import-costs-surge-107%25-to-record-10.63">Dhaka Tribune</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Bangladesh holds 23rd presidential election</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Dhaka Tribune</span>
+        staff byline &middot; 591 words &middot; 20 Aug, 10:40am
+      </p>
+      <p class="story-body">The 23rd presidential election is being held on August 20. The Election Commission has finalized a voter list of 349 members of parliament. BNP Secretary General Mirza Fakhrul Islam Alamgir can vote as he is on the list, while Oli Ahmad cannot as he is not an MP. MPs will remain in the polling venue during counting.</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.dhakatribune.com/bangladesh/election/417890/mirza-fakhrul-can-vote-but-oli-ahmad-cannot">Dhaka Tribune</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>At least six people were injured in a clash between activists of Bangladesh Chhatra Union and Chhatra Dal near TSC on Dhaka University campus.</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Dhaka Tribune</span>
+        named byline &middot; 493 words &middot; 20 Aug, 9:56am
+      </p>
+      <p class="story-body">*Headline only: the generated summary could not be verified against source text and was withheld. See facts_json in the summaries table for what was extracted.*</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.dhakatribune.com/bangladesh/dhaka/417889/six-injured-in-chhatra-union-chhatra-dal-clash">Dhaka Tribune</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Bangladesh mobile operators receive over 66,000 complaints in five years</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Dhaka Tribune</span>
+        named byline &middot; 727 words &middot; 20 Aug, 4:44pm
+      </p>
+      <p class="story-body">More than 66,000 complaints against Bangladesh’s four mobile operators have been lodged with the telecom regulator in five and a half years. Of these, 849 remain pending. Robi recorded the highest number of complaints, followed by Grameenphone, Teletalk, and Banglalink. Consumer advocates warn the official tally may represent only a fraction of the problems faced by millions of subscribers.</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.dhakatribune.com/bangladesh/417905/66-705-complaints-filed-against-mobile-operators">Dhaka Tribune</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>More than 100 factories in Narsingdi have remained shut for three days due to a severe gas shortage.</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in The Business Standard</span>
+        named byline &middot; 2,543 words &middot; 20 Aug, 6:00am
+      </p>
+      <p class="story-body">*Headline only: the generated summary could not be verified against source text and was withheld. See facts_json in the summaries table for what was extracted.*</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.tbsnews.net/bangladesh/energy/gas-crisis-chokes-industries-raises-fear-mass-layoffs-1519976">The Business Standard</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Mirza Fakhrul Islam Alamgir is widely expected to become Bangladesh&#39;s 23rd President.</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in The Business Standard</span>
+        staff byline &middot; 645 words &middot; 20 Aug, 6:00am
+      </p>
+      <p class="story-body">*Headline only: the generated summary could not be verified against source text and was withheld. See facts_json in the summaries table for what was extracted.*</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.tbsnews.net/bangladesh/i-dream-happy-prosperous-and-welfare-oriented-bangladesh-fakhrul-1520111">The Business Standard</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Sugar prices rise in Chattogram amid supply shortages</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in The Business Standard</span>
+        named byline &middot; 713 words &middot; 20 Aug, 6:00am
+      </p>
+      <p class="story-body">Sugar prices in Chattogram&#39;s wholesale market have increased by Tk200 per maund in two weeks, reaching Tk3,800. Gas and power shortages have reduced local sugar production, with S Alam Group temporarily suspending operations at 11 factories. Traders fear further supply shortages could push prices higher, while some allege artificial shortages. Market monitoring is ongoing.</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.tbsnews.net/economy/sugar-rises-tk200-maund-khatunganj-amid-supply-squeeze-1519931">The Business Standard</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>LDP candidate alleges predetermined presidential election outcome</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in The Business Standard</span>
+        staff byline &middot; 486 words &middot; 20 Aug, 6:00am
+      </p>
+      <p class="story-body">Oli Ahmad of the Liberal Democratic Party claimed the presidential election result was predetermined. He cited Article 70 of the Constitution as preventing MPs from voting freely. Mirza Fakhrul Islam Alamgir won with 255 votes, while Ahmad received 88.</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.tbsnews.net/bangladesh/there-was-no-scope-anything-else-oli-ahmad-presidential-polls-result-1520496">The Business Standard</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>RAB arrests alleged mastermind and two others in Tk1.21 crore robbery case</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in The Business Standard</span>
+        staff byline &middot; 844 words &middot; 20 Aug, 6:00am
+      </p>
+      <p class="story-body">RAB arrested three people, including the alleged mastermind Md Abdul Hakim Jomaddar, in connection with the robbery of Tk1.21 crore from employees of DL Filling Station in Uttara. They recovered Tk48 lakh of the looted money from the arrestees. The other two arrestees are Kawsar and Jalil. Earlier, the Dhaka Metropolitan Police&#39;s Detective Branch had arrested five people in the case and recovered Tk12 lakh.</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.tbsnews.net/bangladesh/crime/uttara-petrol-pump-robbery-rab-arrests-3-more-tk48-lakh-looted-tk121cr-1520446">The Business Standard</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Survey shows mixed approval for Bangladesh government</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Dhaka Tribune</span>
+        named byline &middot; 1,073 words &middot; 20 Aug, 12:52am
+      </p>
+      <p class="story-body">A national opinion survey found 66.3% of respondents approve of the prime minister&#39;s performance, while 54.5% approve of the government overall. Concerns were raised over electricity, fuel prices, and law and order. The survey included 3,443 respondents across all districts.</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.dhakatribune.com/bangladesh/417888/pm-tarique%E2%80%99s-approval-strong-but-government-faces">Dhaka Tribune</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Bangladesh and India discuss Prime Minister Tarique Rahman’s potential visit</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Dhaka Tribune</span>
+        named byline &middot; 1,000 words &middot; 20 Aug, 12:00am
+      </p>
+      <p class="story-body">Dhaka and New Delhi have been in communication about a possible visit by Prime Minister Tarique Rahman since before August 5. The timing remains uncertain due to recent developments, including a press conference by former prime minister Sheikh Hasina. Key issues likely to be discussed include water-sharing agreements, extradition requests, and regional security.</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.dhakatribune.com/bangladesh/417883/pm-tarique%E2%80%99s-india-visit-remains-uncertain-amid">Dhaka Tribune</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Culvert in Bagerhat remains unusable due to missing approach roads</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Dhaka Tribune</span>
+        named byline &middot; 549 words &middot; 19 Aug, 9:07pm
+      </p>
+      <p class="story-body">A culvert built four months ago in Bagerhat’s Kachua upazila is unusable as approach roads are incomplete, forcing 1,500 people to wade through water daily. The 5-metre-long RCC box culvert was constructed under a project by the Local Government Engineering Department. Residents, including schoolchildren and elderly, face difficulties crossing the waterlogged area. The contractor plans to build a temporary bamboo bridge soon.</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.dhakatribune.com/bangladesh/nation/417871/culvert-built-but-no-approach-roads-in-kachua">Dhaka Tribune</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Private hospitals, clinics and diagnostic centres have mushroomed across Naogaon’s 11 upazilas.</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Dhaka Tribune</span>
+        named byline &middot; 398 words &middot; 19 Aug, 8:58pm
+      </p>
+      <p class="story-body">*Headline only: the generated summary could not be verified against source text and was withheld. See facts_json in the summaries table for what was extracted.*</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://www.dhakatribune.com/bangladesh/nation/417869/private-clinics-mushroom-across-naogaon-raising">Dhaka Tribune</a>
+      </p>
+    </article>
+    
+    <article class="story exclusive">
+      <h3>Nearly nine years after about a million Rohingya fled a campaign of violence and persecution in Myanmar.</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in Daily Waadaa</span>
+        named byline &middot; 1,269 words &middot; 19 Aug, 4:02pm
+      </p>
+      <p class="story-body">*Headline only: the generated summary could not be verified against source text and was withheld. See facts_json in the summaries table for what was extracted.*</p>
+      <p class="story-sources">
+        <span class="label">Source:</span>
+        <a href="https://dailywaadaa.com/bangladesh/2026/08/19/as-crises-multiply-across-south-asia-the-humanitarian-safety-net-begins-to-fray">Daily Waadaa</a>
+      </p>
+    </article>
+    
+  </section>
+  
+
+  
+  <section aria-labelledby="brief-heading">
+    <h2 class="section-title" id="brief-heading">In brief <span class="count">27 items</span></h2>
+    <ul class="brief-list">
+      
+      <li>
+        Released on 12-hour parole, Dipu Moni bids farewell to late husband.
+        <a href="https://www.tbsnews.net/bangladesh/released-12-hour-parole-dipu-moni-bids-farewell-late-husband-1519966">The Business Standard</a><a href="https://www.dhakatribune.com/bangladesh/politics/417893/dipu-moni-released-on-parole-to-attend-husband%E2%80%99s">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Measles: Death toll reaches 925 as 3 more children die.
+        <a href="https://www.tbsnews.net/bangladesh/health/measles-death-toll-reaches-925-3-more-children-die-1520351">The Business Standard</a><a href="https://www.dhakatribune.com/bangladesh/health/417827/measles-outbreak-death-toll-reaches-922-as-four">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Ruhul Kabir Rizvi appointed BNP acting secretary general.
+        <a href="https://www.dhakatribune.com/bangladesh/politics/417939/rizvi-appointed-bnp-acting-secretary-general">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Nusrat murder: HC to deliver verdict on 16 convicts Aug 24.
+        <a href="https://dailywaadaa.com/bangladesh/2026/08/20/hc-verdict-on-16-convicts-in-nusrat-murder-aug-24">Daily Waadaa</a>
+      </li>
+      
+      <li>
+        Court sets Sept 27 for probe report in Hadi murder case.
+        <a href="https://www.dhakatribune.com/bangladesh/court/417916/court-sets-sept-27-for-probe-report-in-hadi-murder">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Ex-chief justice Khairul freed after 13 months in jail.
+        <a href="https://dailywaadaa.com/bangladesh/2026/08/19/ex-chief-justice-khairul-freed-after-13-months-in-jail">Daily Waadaa</a><a href="https://www.dhakatribune.com/bangladesh/court/417844/ex-cj-a-b-m-khairul-haque-released-on-bail">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Acting President Hafiz Uddin leaves Bangabhaban.
+        <a href="https://www.dhakatribune.com/bangladesh/417901/acting-president-hafiz-uddin-leaves-bangabhaban">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Constitution&#39;s Article 70 will be amended: Home minister.
+        <a href="https://www.tbsnews.net/bangladesh/constitutions-article-70-will-be-amended-home-minister-1520336">The Business Standard</a>
+      </li>
+      
+      <li>
+        SSC re-scrutiny results likely on 10 Sept.
+        <a href="https://www.tbsnews.net/bangladesh/education/ssc-re-scrutiny-results-likely-10-sept-1520481">The Business Standard</a>
+      </li>
+      
+      <li>
+        Personalised cancer vaccine shows promise in preventing melanoma recurrence.
+        <a href="https://www.tbsnews.net/bangladesh/health/personalised-cancer-vaccine-shows-promise-preventing-melanoma-recurrence-1519941">The Business Standard</a>
+      </li>
+      
+      <li>
+        RAB dissolution will not halt ongoing cases against personnel: Legal and Media Wing director.
+        <a href="https://www.tbsnews.net/bangladesh/rab-dissolution-will-not-halt-ongoing-cases-against-personnel-official-1520436">The Business Standard</a>
+      </li>
+      
+      <li>
+        14 Myanmar nationals detained for illegal entry into Bangladesh.
+        <a href="https://www.tbsnews.net/bangladesh/14-myanmar-nationals-detained-illegal-entry-bangladesh-1519991">The Business Standard</a>
+      </li>
+      
+      <li>
+        Father sentenced to death for raping daughter in Bogra.
+        <a href="https://www.dhakatribune.com/bangladesh/nation/417898/father-sentenced-to-death-for-raping-daughter-in">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Death of Dhipra: Case withdrawn against husband, in-laws.
+        <a href="https://www.dhakatribune.com/bangladesh/court/417884/case-over-physician-nafisa-tabassum-dhipra%E2%80%99s-death">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Bangladesh launches cholera vaccination campaign.
+        <a href="https://www.dhakatribune.com/bangladesh/health/417896/bangladesh-launches-cholera-vaccination-campaign">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Gold jewellery prices rise again in Bangladesh.
+        <a href="https://www.dhakatribune.com/bangladesh/417892/gold-jewellery-prices-rise-again-in-bangladesh">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Dhaka’s housing crisis pushes students, young workers into sublets.
+        <a href="https://www.dhakatribune.com/bangladesh/dhaka/417887/dhaka%E2%80%99s-housing-crisis-pushes-students-young">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        One dengue patient dies, 750 hospitalised in 24 hrs.
+        <a href="https://www.tbsnews.net/bangladesh/health/one-dengue-patient-dies-750-hospitalised-24-hrs-1520456">The Business Standard</a>
+      </li>
+      
+      <li>
+        Excelerate terminal stops gas supply as LNG stock runs out.
+        <a href="https://www.dhakatribune.com/bangladesh/power-energy/417875/excelerate-terminal-stops-gas-supply-as-lng-stock">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Govt urged to turn methane reduction knowledge into action.
+        <a href="https://www.dhakatribune.com/bangladesh/bangladesh-environment/417849/ifad-approves-51.4m-financing-for-climate">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        NPLs in 5 state-owned banks up by Tk6,304cr in H1 2026.
+        <a href="https://www.dhakatribune.com/business/banks/417857/npls-in-5-state-owned-banks-up-by-tk6-304cr-in-h1">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Iranian envoy calls on DU VC.
+        <a href="https://www.dhakatribune.com/bangladesh/foreign-affairs/417873/iranian-envoy-calls-on-du-vc">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Storm damages Nazirartek dried-fish hub.
+        <a href="https://www.dhakatribune.com/bangladesh/nation/417870/storm-damages-nazirartek-dried-fish-hub">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Instagram influencer Sumaiya arrested for allegedly selling explicit content online.
+        <a href="https://dailywaadaa.com/bangladesh/2026/08/19/instagram-influencer-sumaiya-arrested-for-selling-explicit-content-online">Daily Waadaa</a>
+      </li>
+      
+      <li>
+        82% of children who died from measles lacked exclusive breastfeeding.
+        <a href="https://www.dhakatribune.com/bangladesh/health/417833/82%25-of-children-who-died-from-measles-lacked">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Can you drink cold water during pregnancy?
+        <a href="https://www.dhakatribune.com/feature/health-wellness/417832/can-you-drink-cold-water-during-pregnancy">Dhaka Tribune</a>
+      </li>
+      
+      <li>
+        Attorney general: Presidential election Thursday, no legal hurdle.
+        <a href="https://www.dhakatribune.com/bangladesh/417818/attorney-general-presidential-election-thursday">Dhaka Tribune</a>
+      </li>
+      
+    </ul>
+  </section>
+  
+</main>
+
+<footer class="site-footer">
+  <p>Generated 2026-08-20 18:51:13+06:00 &middot; summarization model: mistral-small3.2:24b</p>
+  <p>Wire agency content (UNB, BSS, Reuters, AFP, and similar) is excluded by design — every story here is original
+  reporting, linked back to the newsroom(s) that produced it. This page does not verify facts independently; it
+  reports how many independently owned newsrooms covered each story. <a href="2026-08-19.html">Yesterday's edition</a>.</p>
+  <p class="colophon">The Bangladesh Digest is not a newsroom. It is a reading tool.</p>
+</footer>
+</body>
+</html>
