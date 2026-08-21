@@ -13,6 +13,7 @@ phase failures generically.
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -20,6 +21,11 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = REPO_ROOT / "output" / "site"
 DOCS_DIR = REPO_ROOT / "docs"
+
+# Only real dated pages and the "latest" pointer get published — never any
+# other .html that happens to be sitting in output/site/ (e.g. a manually
+# renamed backup copy someone left there, which happened once already).
+_PUBLISHABLE_NAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}|index)\.html$")
 
 
 def _run_git(*args: str) -> subprocess.CompletedProcess:
@@ -32,6 +38,8 @@ def mirror_to_docs() -> int:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     count = 0
     for html_file in SITE_DIR.glob("*.html"):
+        if not _PUBLISHABLE_NAME_RE.match(html_file.name):
+            continue
         shutil.copy2(html_file, DOCS_DIR / html_file.name)
         count += 1
     return count
