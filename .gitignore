@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local data: the SQLite DB and cached HTML hold full copyrighted article
+# text scraped for internal pipeline processing (clustering, fact
+# verification). Never publish this — it's the whole reason the digest's
+# own abridgements have to be original text instead of excerpts.
+data/digest.db
+data/html_cache/
+data/*.log
+data/pipeline_alerts.log
+data/feed_health.json
+
+# Internal dev/audit artifacts, not meant for public consumption
+output/bakeoff_results.md
+output/filter_audit.csv
+
+# output/site/ is the local working copy; docs/ is the mirrored copy that
+# actually gets published (GitHub Pages serves from docs/). No need for
+# both in the repo.
+output/site/
+
+# Claude Code's own internal tooling state, not part of the project
+.claude/
+
+# Windows
+Thumbs.db

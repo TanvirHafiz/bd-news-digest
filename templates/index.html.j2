@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bangladesh Digest — {{ day }}</title>
+<meta name="description" content="The day's most-covered Bangladesh news, ranked by breadth of independent coverage. Wire copy excluded.">
+<style>{{ css }}</style>
+</head>
+<body>
+
+<div class="masthead">
+  <p class="eyebrow">Independent coverage, ranked &middot; wire copy excluded</p>
+  <h1>The <span class="digest-mark">Bangladesh</span> Digest</h1>
+</div>
+<div class="masthead-rule"><span class="thick"></span></div>
+<div class="dateline-row">
+  <span>{{ dateline }}</span>
+  <span>Edition No. {{ edition_number }} &middot; <a href="{{ yesterday }}.html">Yesterday's edition</a></span>
+</div>
+<p class="tagline">
+  Original staff reporting from {{ outlets | join(', ') }} — no wire agency copy. Stories are ranked by how many
+  independently owned newsrooms reported them, not by whether any single report is true. Read the linked originals
+  for full context.
+</p>
+
+<main>
+  {% if confirmed %}
+  <section aria-labelledby="confirmed-heading">
+    <h2 class="section-title" id="confirmed-heading">Confirmed <span class="count">{{ confirmed | length }} stor{{ 'y' if confirmed | length == 1 else 'ies' }}</span></h2>
+
+    {% for story in confirmed %}
+      {% if loop.first %}
+      <article class="lead-story">
+        <p class="kicker">Top story &middot; {{ story.sources_count }} independent newsrooms</p>
+        <h3>{{ story.headline }}</h3>
+        <p class="story-meta">
+          {%- if story.event_derived %}Multiple outlets covered the same press statement{% endif %}
+          {%- if story.timestamp %}{% if story.event_derived %} &middot; {% endif %}{{ story.timestamp }}{% endif %}
+        </p>
+        <p class="story-body">{{ story.body }}</p>
+        <p class="story-sources">
+          <span class="label">Sources:</span>
+          {% for link in story.links %}<a href="{{ link.url }}">{{ link.outlet }}</a>{% if not loop.last %}<span class="sep">&middot;</span>{% endif %}{% endfor %}
+        </p>
+      </article>
+      {% else %}
+      <article class="story confirmed">
+        <h3><span class="story-number">{{ story.number }}.</span>{{ story.headline }}</h3>
+        <p class="story-meta">
+          Reported by {{ story.sources_count }} independent newsroom{{ 's' if story.sources_count != 1 else '' }}
+          {%- if story.event_derived %} &middot; multiple outlets covered the same press statement{% endif %}
+          {%- if story.timestamp %} &middot; {{ story.timestamp }}{% endif %}
+        </p>
+        <p class="story-body">{{ story.body }}</p>
+        <p class="story-sources">
+          <span class="label">Sources:</span>
+          {% for link in story.links %}<a href="{{ link.url }}">{{ link.outlet }}</a>{% if not loop.last %}<span class="sep">&middot;</span>{% endif %}{% endfor %}
+        </p>
+      </article>
+      {% endif %}
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if exclusive %}
+  <section aria-labelledby="exclusive-heading">
+    <h2 class="section-title" id="exclusive-heading">Exclusive <span class="count">{{ exclusive | length }} stor{{ 'y' if exclusive | length == 1 else 'ies' }}</span></h2>
+    {% for story in exclusive %}
+    <article class="story exclusive">
+      <h3>{{ story.headline }}</h3>
+      <p class="story-meta">
+        <span class="exclusive-label">Only in {{ story.outlets | join(' and ') if story.outlets | length <= 2 else story.outlets | join(', ') }}</span>
+        {{ story.byline_label }} &middot; {{ story.word_count }} words
+        {%- if story.timestamp %} &middot; {{ story.timestamp }}{% endif %}
+      </p>
+      <p class="story-body">{{ story.body }}</p>
+      <p class="story-sources">
+        <span class="label">{{ 'Source' if story.links | length == 1 else 'Sources' }}:</span>
+        {% for link in story.links %}<a href="{{ link.url }}">{{ link.outlet }}</a>{% if not loop.last %}<span class="sep">&middot;</span>{% endif %}{% endfor %}
+      </p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if brief %}
+  <section aria-labelledby="brief-heading">
+    <h2 class="section-title" id="brief-heading">In brief <span class="count">{{ brief | length }} items</span></h2>
+    <ul class="brief-list">
+      {% for item in brief %}
+      <li>
+        {{ item.text }}
+        {% for link in item.links %}<a href="{{ link.url }}">{{ link.outlet }}</a>{% endfor %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</main>
+
+<footer class="site-footer">
+  <p>Generated {{ frontmatter.generated_at }} &middot; summarization model: {{ frontmatter.model }}</p>
+  <p>Wire agency content (UNB, BSS, Reuters, AFP, and similar) is excluded by design — every story here is original
+  reporting, linked back to the newsroom(s) that produced it. This page does not verify facts independently; it
+  reports how many independently owned newsrooms covered each story. <a href="{{ yesterday }}.html">Yesterday's edition</a>.</p>
+  <p class="colophon">The Bangladesh Digest is not a newsroom. It is a reading tool.</p>
+</footer>
+</body>
+</html>

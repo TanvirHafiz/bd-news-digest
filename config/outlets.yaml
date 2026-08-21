@@ -1,0 +1,131 @@
+# Outlet registry.
+#
+# rss_url is intentionally null at first. Do not hand-fill it from memory:
+# feed URLs move and stale ones fail silently. Run `python -m src.discover_feeds`
+# to populate rss_url for every outlet below; it writes this file back in place.
+#
+# ownership_group matters to the scorer: two outlets in the same group count
+# as ONE independent confirmation, not two.
+
+outlets:
+# /rss.xml exists but is a dead artifact: not linked from the homepage
+# anymore, and its "latest" entry was already 2.5 months stale when checked
+# on 2026-08-18. rss_url is deliberately left null so fetch.py uses the
+# homepage-scraping fallback in src/scrape_fallback.py instead.
+- name: "The Daily Star"
+  site: "thedailystar.net"
+  homepage: "https://www.thedailystar.net"
+  ownership_group: "transcom_linked"
+  rss_url:
+  enabled: true
+
+# Same situation as The Daily Star: /rss.xml's newest item was from
+# Nov 2021. No RSS link on the homepage. Uses the scraping fallback.
+- name: "The Business Standard"
+  site: "tbsnews.net"
+  homepage: "https://www.tbsnews.net"
+  ownership_group: "independent_a"
+  rss_url:
+  enabled: true
+
+# robots.txt: "Disallow: /" for User-agent *, exempting only Googlebot and
+# a few named crawlers. We respect that — disabled rather than worked
+# around. Re-enable if New Age ever opens a feed or API to the public.
+- name: "New Age"
+  site: "newagebd.net"
+  homepage: "https://www.newagebd.net"
+  ownership_group: "independent_b"
+  rss_url:
+  enabled: false
+
+- name: "Dhaka Tribune"
+  site: "dhakatribune.com"
+  homepage: "https://www.dhakatribune.com"
+  ownership_group: "independent_c"
+  rss_url: https://www.dhakatribune.com/feed/
+  enabled: true
+
+# robots.txt technically allows us, but the site sits behind a Cloudflare
+# JS challenge that 403s any non-browser client, including on /robots.txt
+# itself. Not something to route around. Re-enable if that changes.
+- name: "bdnews24.com"
+  site: "bdnews24.com"
+  homepage: "https://bdnews24.com"
+  ownership_group: "independent_d"
+  rss_url:
+  enabled: false
+
+  # Optional sixth outlet. Same ownership_group as The Daily Star per
+  # BUILD_PLAN.md, so the scorer never treats them as two confirmations.
+- name: "Prothom Alo English"
+  site: "en.prothomalo.com"
+  homepage: "https://en.prothomalo.com"
+  ownership_group: "transcom_linked"
+  rss_url:
+  enabled: false
+
+  # Launched 2026, editor is the former press secretary to the interim
+  # government's chief adviser. Own ownership_group so its coverage still
+  # counts as exactly one independent confirmation like any other outlet,
+  # but keep this in mind when reading "N independent newsrooms" claims.
+- name: "Daily Waadaa"
+  site: "dailywaadaa.com"
+  homepage: "https://www.dailywaadaa.com"
+  ownership_group: "mgh_group"
+  rss_url: "https://www.dailywaadaa.com/feed"
+  enabled: true
+
+# Section whitelist / blacklist substrings, matched against the article URL path.
+#
+# Phase-2 audit (2026-08-20, sample of 25 section_unmatched rejections):
+# thedailystar.net files generic hard news (anti-corruption commission
+# rulings, court/parole stories) under /news/news/... with no more specific
+# category slug. All 4 articles matching that path in the dataset were
+# legitimate hard news, none were sports/entertainment/lifestyle (those use
+# their own distinct top-level slugs). Added as an explicit include pattern
+# rather than widening "news" generally, since a bare "news" substring would
+# also catch /news-analysis/ and /opinion/editorial/news/... which must stay
+# excluded.
+section_rules:
+  include:
+  - bangladesh
+  - country
+  - city
+  - nation
+  - politics
+  - economy
+  - business
+  - environment
+  - education
+  - health
+  - crime
+  - law
+  - /news/news/
+  exclude:
+  - world
+  - international
+  - global
+  - sports
+  - cricket
+  - football
+  - entertainment
+  - showbiz
+  - lifestyle
+  - food
+  - travel
+  - horoscope
+  - opinion
+  - editorial
+
+# Keyword list for the bd_interest carve-out: excluded-section stories kept
+# because they are Bangladesh-relevant despite living under e.g. /world/.
+bd_interest_keywords:
+- remittance
+- "RMG"
+- "readymade garment"
+- garment export
+- Rohingya
+- Bangladesh
+- Dhaka
+- Ctg
+- Chittagong

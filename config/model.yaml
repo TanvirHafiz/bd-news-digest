@@ -1,0 +1,32 @@
+# Generation model used by src/summarize.py. Chosen via the Phase 6
+# bake-off described in BUILD_PLAN.md (mistral-small3.2:24b vs gemma3:27b
+# over the same 12 clusters, scored on factual fidelity, naturalness, and
+# tokens/sec). See the bake-off results this value was set from below.
+model: mistral-small3.2:24b
+
+# --- Bake-off decision, 2026-08-20 ---
+# Full per-cluster output: output/bakeoff_results.md
+#
+# | model                 | verified first try | dropped to headline-only | avg tok/s |
+# |------------------------|---------------------|----------------------------|-----------|
+# | mistral-small3.2:24b   | 9/12 (75%)          | 1/12                       | 29.0      |
+# | gemma3:27b             | 5/12 (42%)          | 2/12                       | 17.6      |
+#
+# mistral-small3.2:24b wins clearly on all three measured axes:
+#   - Factual fidelity: nearly double the first-try hallucination-guard
+#     pass rate.
+#   - Formatting consistency: gemma3 occasionally ignored the "sentence
+#     case" headline instruction outright (one output came back fully
+#     lowercase: "supreme court lawyer toufiq nawaz dies in dhaka"),
+#     mistral never did across all 12.
+#   - Speed: ~65% faster, meaningfully cheaper for a twice-daily pipeline.
+# Prose quality/naturalness was good and roughly comparable on both models
+# for the outputs that did pass — this wasn't a close call on the metrics
+# that actually differed.
+#
+# Note: an earlier bake-off pass showed gemma3 at 0/12 — that was a false
+# reading caused by gemma3 defaulting to Title Case headlines, which broke
+# the hallucination guard's proper-noun regex (it matched the whole
+# headline as one "name"). Fixed by requiring sentence case explicitly in
+# the prompt (src/summarize.py build_prose_prompt), then re-run to get the
+# numbers above. Recorded here so a future re-run isn't confused by it.

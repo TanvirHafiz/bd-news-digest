@@ -1,0 +1,54 @@
+# Byline classification patterns, in match priority order:
+#   wire (dropped entirely) -> staff -> desk -> anything else = "named"
+#   Empty byline = "desk".
+#
+# Patterns are regexes, matched case-insensitively against the raw byline text.
+
+wire:            # weight 0.0, excluded entirely
+  # Short agency codes need \b word boundaries: unanchored, "ANI" matches
+  # inside a byline like "Anis Ahmed" (a real staff reporter, not Asian
+  # News International). Found in a 2026-08-20 filter audit.
+  - "\\bUNB\\b"
+  - "\\bBSS\\b"
+  - "Reuters"
+  - "\\bAFP\\b"
+  - "Associated Press"
+  - "\\bAP\\b"
+  - "\\bPTI\\b"
+  - "\\bANI\\b"
+  - "Xinhua"
+  - "Anadolu"
+  - "\\bIANS\\b"
+  - "bdnews24\\.com/Agencies"
+  # Not a wire agency, but the same underlying problem: not independent
+  # reporting, so multiple outlets running the same press release would
+  # falsely inflate the coverage-confirmation score exactly like wire copy
+  # would. Found via a Phase 3 extraction spot-check on 2026-08-20.
+  - "Press Release"
+  - "Sponsored"
+  - "Advertorial"
+
+staff:           # weight 1.0
+  - "Our Correspondent"
+  - "Staff Correspondent"
+  - "Senior Correspondent"
+  - "Special Correspondent"
+  - "District Correspondent"
+  - "Star Report"
+  - "TBS Report"
+  - "Tribune Report"
+  - "New Age Correspondent"
+
+desk:            # weight 0.5, ambiguous
+  - "Desk Report"
+  - "Online Desk"
+  - "News Desk"
+  - "Star Digital Report"
+
+# Body-text patterns that reclassify an article as wire even if the byline
+# check missed it (leading agency dateline, trailing agency credit).
+wire_body_patterns:
+  - "^\\s*DHAKA,?\\s+\\w+\\s+\\d{1,2}\\s*\\(Reuters\\)"
+  - "^\\s*DHAKA,?\\s+\\w+\\s+\\d{1,2}\\s*\\(AFP\\)"
+  - "-\\s*UNB\\s*$"
+  - "-\\s*BSS\\s*$"
