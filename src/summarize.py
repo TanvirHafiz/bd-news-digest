@@ -276,7 +276,14 @@ def summarize_cluster(cluster_id: int, members: list, lane: str, model: str, cli
             continue
         headline, body, eval_count = parsed
         total_eval_count += eval_count
-        tokens = extract_checkable_tokens(f"{headline} {body}")
+        # Extracted separately, not concatenated: joining them with a
+        # single space lets the proper-noun regex chain the last
+        # capitalized word of the headline straight into the first
+        # capitalized word of the body's next sentence (e.g. "...Dhaka
+        # University" + "At least six..." reads as one fake three-word
+        # name, "Dhaka University At"). Found via a real headline-only
+        # drop that had nothing wrong with it.
+        tokens = extract_checkable_tokens(headline) | extract_checkable_tokens(body)
         failing = verify_tokens(tokens, source_texts)
         if not failing:
             return {
